@@ -1,4 +1,4 @@
-// Nettrenda — shared site behavior: nav, cart drawer, rendering, forms
+// NetTrends — shared site behavior: nav, cart drawer, rendering, forms
 
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
@@ -59,7 +59,7 @@ function renderCartDrawer() {
         <img class="cart-item-icon" src="${item.image}" alt="${item.name}">
         <div class="cart-item-info">
           <p class="cart-item-name">${item.name}</p>
-          <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+          <p class="cart-item-price">₹${item.price.toFixed(2)}</p>
           <div class="qty-control">
             <button class="qty-btn" data-action="dec">−</button>
             <span>${item.qty}</span>
@@ -71,7 +71,7 @@ function renderCartDrawer() {
     `).join("");
   }
 
-  if (totalEl) totalEl.textContent = `$${getCartTotal().toFixed(2)}`;
+  if (totalEl) totalEl.textContent = `₹${getCartTotal().toFixed(2)}`;
 
   body.querySelectorAll(".cart-item").forEach(row => {
     const id = Number(row.dataset.id);
@@ -107,8 +107,8 @@ function productCardHTML(p) {
           <span class="review-count">(${p.reviews})</span>
         </div>
         <div class="product-price-row">
-          <span class="product-price">$${p.price.toFixed(2)}</span>
-          ${p.oldPrice ? `<span class="product-oldprice">$${p.oldPrice.toFixed(2)}</span>` : ""}
+          <span class="product-price">₹${p.price.toFixed(2)}</span>
+          ${p.oldPrice ? `<span class="product-oldprice">₹${p.oldPrice.toFixed(2)}</span>` : ""}
         </div>
         <button class="btn btn-primary btn-block" data-add-to-cart="${p.id}">Add to Cart</button>
       </div>

@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Nettrenda — main stylesheet
+   NetTrends — main stylesheet
    ========================================================================== */
 
 :root {
-  --color-primary: #0f766e;
-  --color-primary-dark: #0b5c56;
-  --color-primary-light: #ccfbf1;
-  --color-accent: #f97316;
-  --color-accent-dark: #ea580c;
-  --color-dark: #111827;
+  --color-primary: #d31027;
+  --color-primary-dark: #9c0c1e;
+  --color-primary-light: #fde3e5;
+  --color-accent: #1a1a1a;
+  --color-accent-dark: #000000;
+  --color-dark: #1a1414;
   --gray-900: #1f2937;
   --gray-700: #4b5563;
   --gray-500: #6b7280;
@@ -203,7 +203,7 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
   margin-bottom: 18px;
 }
 .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); }
-.hero h1 em { font-style: normal; color: #fde68a; }
+.hero h1 em { font-style: normal; color: #ffd7db; }
 .hero p { margin: 20px 0 30px; font-size: 1.05rem; color: rgba(255,255,255,0.88); max-width: 480px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero-visual {
@@ -218,7 +218,7 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
 /* ---------- Simple page hero (shop/about/contact) ---------- */
 
 .page-hero {
-  background: linear-gradient(135deg, var(--color-dark) 0%, #1f2937 100%);
+  background: linear-gradient(135deg, var(--color-dark) 0%, #2b1416 100%);
   color: var(--white);
   padding: 64px 0;
   text-align: center;
@@ -290,7 +290,7 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
 }
 .badge-sale { background: var(--color-accent); }
 .badge-new { background: var(--color-primary); }
-.badge-bestseller { background: #9333ea; }
+.badge-bestseller { background: #7a0c17; }
 
 .product-image {
   background: var(--gray-100);
