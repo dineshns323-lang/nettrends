@@ -103,6 +103,12 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--gray-200);
+  animation: header-drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes header-drop {
+  from { transform: translateY(-14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .nav {
@@ -120,7 +126,19 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
   letter-spacing: -0.5px;
   color: var(--color-dark);
 }
-.logo span { color: var(--color-primary); }
+.logo span {
+  background: linear-gradient(90deg, var(--color-primary) 0%, #ff7a7a 50%, var(--color-primary) 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: logo-shimmer 3.5s ease-in-out infinite;
+}
+
+@keyframes logo-shimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
 
 .nav-links {
   display: flex;
@@ -128,15 +146,37 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
   align-items: center;
 }
 .nav-links a {
+  position: relative;
   padding: 10px 16px;
   border-radius: 100px;
   font-weight: 500;
   color: var(--gray-700);
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-.nav-links a:hover, .nav-links a.active {
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-links a:hover {
   background: var(--color-primary-light);
   color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+.nav-links a.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+.nav-links a:hover::after, .nav-links a.active::after {
+  transform: scaleX(1);
 }
 
 .nav-actions { display: flex; align-items: center; gap: 14px; }
@@ -153,9 +193,9 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, transform 0.2s ease;
 }
-.cart-btn:hover { background: var(--gray-200); }
+.cart-btn:hover { background: var(--gray-200); transform: scale(1.08); }
 .cart-badge {
   position: absolute;
   top: -4px;
@@ -171,6 +211,12 @@ h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
   align-items: center;
   justify-content: center;
   padding: 0 4px;
+  animation: badge-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(211, 16, 39, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(211, 16, 39, 0); }
 }
 
 .nav-toggle {
